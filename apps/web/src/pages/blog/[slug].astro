@@ -1,0 +1,89 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Container from "@/components/shared/Container.astro";
+import Icon from "@/components/shared/Icon.astro";
+import CallToAction from "@/components/shared/CallToAction.astro";
+import { getPosts, formatDate } from "@/components/blog/posts.js";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { title, date, summary } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={title.toLowerCase()} description={summary} ogType="article">
+  <meta slot="head" property="article:published_time" content={date.toISOString()} />
+
+  <article class="pt-12 pb-4 sm:pt-16">
+    <Container size="narrow">
+      <a href="/blog/" class="group inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-plum">
+        <Icon
+          name="arrowLeft"
+          size={16}
+          class="transition-transform duration-200 group-hover:-translate-x-0.5 motion-reduce:transition-none"
+        />
+        All posts
+      </a>
+
+      <header class="mt-10 border-b border-line pb-10">
+        <p class="reveal text-sm text-muted-ink tabular-nums">
+          <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        </p>
+        <h1
+          class="reveal mt-3 text-headline font-extrabold text-ink lowercase sm:text-[clamp(2.25rem,5vw,3.5rem)]"
+          style="--reveal-delay: 60ms"
+        >
+          {title}<span class="text-plum">.</span>
+        </h1>
+        <p class="reveal mt-5 text-lead font-light text-body" style="--reveal-delay: 120ms">{summary}</p>
+      </header>
+
+      <div class="prose prose-brand mt-10 max-w-none sm:prose-lg">
+        <Content />
+      </div>
+
+      {
+        (newer || older) && (
+          <nav aria-label="More posts" class="mt-16 grid gap-4 border-t border-line pt-10 sm:grid-cols-2">
+            {older ? (
+              <a
+                href={`/blog/${older.id}/`}
+                class="group rounded-card border border-line bg-surface p-5 shadow-card transition-[box-shadow,transform] duration-200 ease-out-soft hover:-translate-y-0.5 hover:shadow-lift motion-reduce:transform-none"
+              >
+                <span class="flex items-center gap-1.5 text-sm text-muted-ink">
+                  <Icon name="arrowLeft" size={14} />
+                  Older post
+                </span>
+                <span class="mt-2 block font-bold text-ink group-hover:text-brand">{older.data.title}</span>
+              </a>
+            ) : (
+              <span class="hidden sm:block" />
+            )}
+            {newer && (
+              <a
+                href={`/blog/${newer.id}/`}
+                class="group rounded-card border border-line bg-surface p-5 text-right shadow-card transition-[box-shadow,transform] duration-200 ease-out-soft hover:-translate-y-0.5 hover:shadow-lift motion-reduce:transform-none"
+              >
+                <span class="flex items-center justify-end gap-1.5 text-sm text-muted-ink">
+                  Newer post
+                  <Icon name="arrowRight" size={14} />
+                </span>
+                <span class="mt-2 block font-bold text-ink group-hover:text-brand">{newer.data.title}</span>
+              </a>
+            )}
+          </nav>
+        )
+      }
+    </Container>
+  </article>
+
+  <CallToAction />
+</BaseLayout>

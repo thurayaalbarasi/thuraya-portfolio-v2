@@ -1,0 +1,22 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageTitle from "@/components/shared/PageTitle.astro";
+import Container from "@/components/shared/Container.astro";
+import CallToAction from "@/components/shared/CallToAction.astro";
+import WorkSection from "@/components/work/WorkSection.jsx";
+---
+
+<BaseLayout
+  title="Work"
+  description="Websites, desktop apps and marketing campaigns Thuraya has built for clients."
+>
+  <PageTitle title="work" intro="Websites, desktop apps and marketing campaigns I've built for clients." />
+
+  <section aria-label="Projects" class="bg-band py-12 sm:py-16">
+    <Container>
+      <WorkSection client:visible />
+    </Container>
+  </section>
+
+  <CallToAction />
+</BaseLayout>

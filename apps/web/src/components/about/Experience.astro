@@ -1,0 +1,34 @@
+---
+/**
+ * Experience timeline on the About page (data: src/data/experience.js, newest first).
+ * The current entry gets a filled forest dot with a soft halo.
+ */
+import Container from "@/components/shared/Container.astro";
+import { experience } from "@/data/experience.js";
+---
+
+<section class="py-16 sm:py-24" aria-labelledby="experience">
+  <Container size="narrow">
+    <h2 id="experience" class="reveal text-headline font-extrabold text-ink">Experience</h2>
+
+    <ol class="relative mt-10 before:absolute before:top-2 before:bottom-2 before:left-[0.4375rem] before:w-px before:bg-line">
+      {
+        experience.map((item, i) => (
+          <li class="reveal relative pb-8 pl-9 last:pb-0" style={`--reveal-delay: ${i * 80}ms`}>
+            <span
+              class:list={[
+                "absolute top-[0.45rem] left-0 h-[0.9375rem] w-[0.9375rem] rounded-full",
+                item.current ? "bg-brand ring-4 ring-forest-100" : "bg-surface ring-2 ring-subtle ring-inset",
+              ]}
+              aria-hidden="true"
+            />
+            <p class="text-[0.8125rem] font-medium text-muted-ink tabular-nums">{item.period}</p>
+            <h3 class="mt-0.5 text-lg font-bold text-ink">{item.title}</h3>
+            <p class="text-sm text-muted-ink">{item.place}</p>
+            <p class="mt-1.5 leading-relaxed font-light text-body">{item.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Container>
+</section>

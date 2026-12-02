@@ -1,0 +1,47 @@
+---
+/**
+ * "What I do" section on the About page (data: src/data/services.js).
+ */
+import Container from "@/components/shared/Container.astro";
+import Icon from "@/components/shared/Icon.astro";
+import { services } from "@/data/services.js";
+
+// Static class strings per service id (never build Tailwind classes dynamically).
+const tints = new Map([
+  ["frontend", { icon: "bg-forest-50 text-brand", check: "text-brand" }],
+  ["desktop", { icon: "bg-mint-soft text-forest-700", check: "text-forest-700" }],
+  ["marketing", { icon: "bg-plum-50 text-plum", check: "text-plum" }],
+]);
+const fallback = { icon: "bg-forest-50 text-brand", check: "text-brand" };
+---
+
+<section class="py-16 sm:py-24" aria-labelledby="what-i-do">
+  <Container>
+    <h2 id="what-i-do" class="reveal text-headline font-extrabold text-ink">What I do</h2>
+
+    <ul class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
+      {
+        services.map((service, i) => {
+          const tint = tints.get(service.id) ?? fallback;
+          return (
+            <li class="reveal flex flex-col" style={`--reveal-delay: ${i * 90}ms`}>
+              <span class:list={["inline-flex h-14 w-14 items-center justify-center rounded-full", tint.icon]}>
+                <Icon name={service.icon} size={26} />
+              </span>
+              <h3 class="mt-5 text-xl font-bold text-ink">{service.title}</h3>
+              <p class="mt-2 leading-relaxed font-light text-body">{service.summary}</p>
+              <ul class="mt-5 space-y-2.5 text-[0.9375rem] text-body">
+                {service.points.map((point) => (
+                  <li class="flex gap-2.5">
+                    <Icon name="check" size={18} class:list={["mt-0.5", tint.check]} />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </Container>
+</section>

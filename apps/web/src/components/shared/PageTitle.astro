@@ -1,0 +1,45 @@
+---
+/**
+ * Lowercase page title with a plum full stop, used at the top of inner pages:
+ * "about.", "work.", "blog.", "contact."
+ * Props:
+ *  - title: text WITHOUT the trailing full stop (e.g. "about")
+ *  - intro: optional intro paragraph under the title
+ *  - as:    heading element, default "h1"
+ *  - align: "center" (default) | "left"
+ *  - class: extra classes on the <header>
+ * Default slot: extra content under the intro (buttons, meta, filters).
+ */
+import Container from "./Container.astro";
+
+const { title, intro, as: Tag = "h1", align = "center", class: className = "" } = Astro.props;
+const centered = align === "center";
+---
+
+<header class:list={["pt-16 pb-10 sm:pt-24 sm:pb-14", className]}>
+  <Container class:list={[centered && "text-center"]}>
+    <Tag class="reveal font-display text-title font-extrabold text-ink lowercase">
+      {title}<span class="text-plum">.</span>
+    </Tag>
+    {
+      intro && (
+        <p
+          class:list={[
+            "reveal mt-6 max-w-2xl text-lead font-light text-body",
+            centered && "mx-auto",
+          ]}
+          style="--reveal-delay: 90ms"
+        >
+          {intro}
+        </p>
+      )
+    }
+    {
+      Astro.slots.has("default") && (
+        <div class:list={["reveal mt-8", centered && "flex flex-wrap justify-center gap-3"]} style="--reveal-delay: 160ms">
+          <slot />
+        </div>
+      )
+    }
+  </Container>
+</header>

@@ -1,0 +1,30 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Container from "@/components/shared/Container.astro";
+import Button from "@/components/shared/Button.astro";
+import CallToAction from "@/components/shared/CallToAction.astro";
+import WorkSection from "@/components/work/WorkSection.jsx";
+import Hero from "@/components/home/Hero.astro";
+import Services from "@/components/home/Services.astro";
+import LatestPosts from "@/components/home/LatestPosts.astro";
+---
+
+<BaseLayout>
+  <Hero />
+  <Services />
+
+  <section class="bg-band py-16 sm:py-24" aria-labelledby="latest-work-title">
+    <Container>
+      <h2 id="latest-work-title" class="text-headline font-extrabold text-ink text-center">Latest work</h2>
+      <div class="mt-10 sm:mt-14">
+        <WorkSection client:visible />
+      </div>
+      <div class="mt-10 flex justify-center sm:mt-12">
+        <Button href="/work" variant="outline" icon="arrowRight">All projects</Button>
+      </div>
+    </Container>
+  </section>
+
+  <LatestPosts />
+  <CallToAction />
+</BaseLayout>

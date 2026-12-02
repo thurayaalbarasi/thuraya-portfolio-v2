@@ -1,0 +1,219 @@
+---
+/**
+ * Contact form with accessible client-side validation.
+ *
+ * There is no backend: on a valid submit the script opens a prefilled
+ * mailto: link to site.email and shows a status message with a fallback link.
+ *
+ * To deliver messages directly instead of via the visitor's mail app:
+ *  1. Formspree: create a form at formspree.io, set action="https://formspree.io/f/<id>"
+ *     and method="POST" on the <form>, then in the submit handler replace the
+ *     mailto block with `fetch(form.action, { method: "POST", body: new FormData(form),
+ *     headers: { Accept: "application/json" } })` and show success/error in #form-status.
+ *  2. Web3Forms: add <input type="hidden" name="access_key" value="<your key>"> and
+ *     POST the same FormData to "https://api.web3forms.com/submit".
+ * Keep the validation code as is; only the "send" step changes.
+ *
+ * Props:
+ *  - class: extra classes on the wrapper
+ */
+import Button from "@/components/shared/Button.astro";
+import { site } from "@/data/site.js";
+
+const { class: className = "", ...rest } = Astro.props;
+
+const projectTypes = ["Website or web app", "Desktop application", "Digital marketing"];
+
+const labelClass = "block text-sm font-semibold text-ink";
+const fieldClass =
+  "mt-1.5 block w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[0.9375rem] font-normal text-ink placeholder:font-light placeholder:text-muted-ink transition-[border-color,box-shadow] duration-150 focus:border-brand focus:shadow-[0_0_0_3px_var(--color-forest-100)] focus:outline-none aria-[invalid=true]:border-plum";
+const errorClass = "mt-1.5 text-sm font-medium text-plum";
+---
+
+<div class:list={[className]} {...rest}>
+  <h2 id="contact-form-title" class="text-xl font-bold text-ink lowercase">tell me about your project</h2>
+  <p class="mt-2 text-[0.9375rem] text-body">All fields are required.</p>
+
+  <form
+    class="mt-6 grid gap-5"
+    novalidate
+    aria-labelledby="contact-form-title"
+    data-contact-form
+    data-email={site.email}
+  >
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="cf-name" class={labelClass}>Name</label>
+        <input
+          id="cf-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          maxlength="100"
+          placeholder="Your name"
+          class={fieldClass}
+          aria-describedby="cf-name-error"
+          data-error="Please enter your name."
+        />
+        <p id="cf-name-error" class={errorClass} hidden></p>
+      </div>
+
+      <div>
+        <label for="cf-email" class={labelClass}>Email</label>
+        <input
+          id="cf-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          required
+          maxlength="200"
+          placeholder="you@company.com"
+          class={fieldClass}
+          aria-describedby="cf-email-error"
+          data-error="Please enter a valid email address, like name@example.com."
+        />
+        <p id="cf-email-error" class={errorClass} hidden></p>
+      </div>
+    </div>
+
+    <div>
+      <label for="cf-type" class={labelClass}>Project type</label>
+      <select
+        id="cf-type"
+        name="type"
+        required
+        class={fieldClass}
+        aria-describedby="cf-type-error"
+        data-error="Please choose a project type."
+      >
+        <option value="">Choose one…</option>
+        {projectTypes.map((type) => <option value={type}>{type}</option>)}
+      </select>
+      <p id="cf-type-error" class={errorClass} hidden></p>
+    </div>
+
+    <div>
+      <label for="cf-message" class={labelClass}>Message</label>
+      <textarea
+        id="cf-message"
+        name="message"
+        rows="6"
+        required
+        minlength="20"
+        maxlength="4000"
+        placeholder="Tell me about your project"
+        class:list={[fieldClass, "min-h-32 resize-y"]}
+        aria-describedby="cf-message-hint cf-message-error"
+        data-error="Please write a short message (at least 20 characters)."></textarea>
+      <p id="cf-message-hint" class="mt-1.5 text-sm text-muted-ink">
+        A few lines about your goals, timeline and anything you already have.
+      </p>
+      <p id="cf-message-error" class={errorClass} hidden></p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4">
+      <Button type="submit" variant="primary" icon="arrowRight">Send message</Button>
+      <p class="text-sm text-muted-ink">Opens your email app with the message ready to send.</p>
+    </div>
+
+    <div id="form-status" role="status" aria-live="polite" class="empty:hidden"></div>
+  </form>
+</div>
+
+<script is:inline>
+  (function () {
+    var form = document.querySelector("[data-contact-form]");
+    if (!form) return;
+    var email = form.getAttribute("data-email") || "";
+    var status = form.querySelector("#form-status");
+    var fields = Array.prototype.slice.call(
+      form.querySelectorAll("input[required], select[required], textarea[required]")
+    );
+
+    function errorEl(field) {
+      return form.querySelector("#" + field.id + "-error");
+    }
+
+    function check(field) {
+      var valid = field.checkValidity() && field.value.trim() !== "";
+      var err = errorEl(field);
+      if (valid) {
+        field.removeAttribute("aria-invalid");
+        if (err) {
+          err.textContent = "";
+          err.hidden = true;
+        }
+      } else {
+        field.setAttribute("aria-invalid", "true");
+        if (err) {
+          err.textContent = field.getAttribute("data-error") || "Please fill in this field.";
+          err.hidden = false;
+        }
+      }
+      return valid;
+    }
+
+    fields.forEach(function (field) {
+      // Re-validate as the visitor fixes a field that was flagged.
+      ["input", "change"].forEach(function (type) {
+        field.addEventListener(type, function () {
+          if (field.getAttribute("aria-invalid") === "true") check(field);
+        });
+      });
+    });
+
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var firstInvalid = null;
+      fields.forEach(function (field) {
+        if (!check(field) && !firstInvalid) firstInvalid = field;
+      });
+
+      if (firstInvalid) {
+        status.innerHTML =
+          '<p class="text-sm font-medium text-plum">Please fix the highlighted fields and try again.</p>';
+        firstInvalid.focus();
+        return;
+      }
+
+      // --- Send step (mailto). Swap this block for a fetch() to Formspree / Web3Forms. ---
+      var data = new FormData(form);
+      var name = String(data.get("name") || "").trim();
+      var from = String(data.get("email") || "").trim();
+      var type = String(data.get("type") || "");
+      var message = String(data.get("message") || "").trim();
+
+      var subject = "Project enquiry: " + type + " (from " + name + ")";
+      var body =
+        "Hi Thuraya,\n\n" +
+        message +
+        "\n\n---\nName: " + name +
+        "\nEmail: " + from +
+        "\nProject type: " + type + "\n";
+
+      var href =
+        "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+      status.innerHTML =
+        '<div class="rounded-lg border border-forest-200 bg-forest-50 p-4 text-sm text-forest-900">' +
+        '<p class="font-semibold">Thanks, ' + escapeHtml(name) +
+        "! Your email app should open with the message ready to send.</p>" +
+        '<p class="mt-1">Nothing opened? <a class="font-semibold text-brand underline underline-offset-4 hover:text-plum" href="' +
+        escapeHtml(href) +
+        '">Open the email manually</a> or write to ' +
+        '<a class="font-semibold text-brand underline underline-offset-4 hover:text-plum" href="mailto:' +
+        escapeHtml(email) + '">' + escapeHtml(email) + "</a>.</p>" +
+        "</div>";
+
+      window.location.href = href;
+    });
+  })();
+</script>

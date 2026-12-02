@@ -1,0 +1,62 @@
+---
+/**
+ * Freelance call-to-action banner. Links to /contact and mails site.email.
+ * Props:
+ *  - title: heading text (default "have a project in mind?")
+ *  - text:  supporting line (default mentions freelance-only, remote work)
+ *  - as:    heading element, default "h2"
+ *  - id:    id for the heading (default "cta-title"; change it if two CTAs share a page)
+ *  - class: extra classes on the <section>
+ */
+import Container from "./Container.astro";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import { site } from "@/data/site.js";
+
+const {
+  title = "have a project in mind?",
+  text = `I take on freelance projects worldwide: websites, web apps, desktop tools and digital marketing, all done remotely from Benghazi.`,
+  as: Heading = "h2",
+  id = "cta-title",
+  class: className = "",
+} = Astro.props;
+---
+
+<section class:list={["py-16 sm:py-24", className]} aria-labelledby={id}>
+  <Container>
+    <div class="reveal on-dark relative overflow-hidden rounded-2xl bg-bar px-6 py-12 text-center sm:px-12 sm:py-16">
+      <svg
+        class="pointer-events-none absolute -top-24 -left-20 h-72 w-72 text-forest-700"
+        viewBox="0 0 200 200"
+        aria-hidden="true"
+      >
+        <path fill="currentColor" d="M44 30c30-28 92-26 120 6s26 92-8 118-96 26-124-8S14 58 44 30z"></path>
+      </svg>
+      <svg
+        class="pointer-events-none absolute -right-16 -bottom-28 h-72 w-72 text-plum-600 opacity-70"
+        viewBox="0 0 200 200"
+        aria-hidden="true"
+      >
+        <path fill="currentColor" d="M52 22c36-22 100-6 120 34s4 100-36 120-100 4-122-36S16 44 52 22z"></path>
+      </svg>
+
+      <div class="relative">
+        <Heading id={id} class="text-headline font-extrabold text-white lowercase">
+          {title}
+        </Heading>
+        <p class="mx-auto mt-4 max-w-xl text-lead font-light text-white/80">{text}</p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="/contact" class="hire-btn"><b>Hire me!</b></a>
+          <Button href="/work" variant="ghostDark">See my work</Button>
+          <a
+            href={`mailto:${site.email}`}
+            class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[0.9375rem] font-medium break-all text-white/85 underline-offset-4 hover:text-white hover:underline"
+          >
+            <Icon name="mail" size={18} />
+            {site.email}
+          </a>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

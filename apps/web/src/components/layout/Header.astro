@@ -1,0 +1,180 @@
+---
+/**
+ * Site header: near-black forest bar with a round monogram, lowercase nav
+ * (no numbers) and social icons. Below md the nav collapses into an
+ * accessible hamburger menu (aria-expanded / aria-controls, Escape closes).
+ */
+import Container from "../shared/Container.astro";
+import Icon from "../shared/Icon.astro";
+import Monogram from "../shared/Monogram.astro";
+import { site, navLinks } from "@/data/site.js";
+
+const strip = (p = "") => (p.length > 1 ? p.replace(/\/+$/, "") : p);
+const current = strip(Astro.url.pathname);
+const isActive = (href = "") => current === href || current.startsWith(`${href}/`);
+
+const socials = [
+  ...site.socials,
+  { label: "Email", href: `mailto:${site.email}`, icon: "mail" },
+];
+---
+
+<header class="on-dark relative z-40 bg-bar text-white">
+  <Container size="wide" class="flex h-16 items-center justify-between gap-6 sm:h-20">
+    <a
+      href="/"
+      class="group flex items-center gap-3 rounded-full"
+      aria-label={`${site.name}, home`}
+      aria-current={current === "/" ? "page" : undefined}
+    >
+      <Monogram class="h-10 w-10 transition-transform duration-300 group-hover:rotate-[-8deg] motion-reduce:transition-none sm:h-11 sm:w-11" />
+      <span class="hidden text-[0.9375rem] font-semibold tracking-tight text-white lowercase sm:inline">
+        {site.name.toLowerCase()}
+      </span>
+    </a>
+
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {
+          navLinks.map((link) => {
+            const active = isActive(link.href);
+            return (
+              <li>
+                <a
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  class:list={[
+                    "relative rounded-full px-4 py-2 text-[0.9375rem] font-medium lowercase transition-colors",
+                    active ? "text-white" : "text-white/70 hover:text-white",
+                  ]}
+                >
+                  {link.label}
+                  {active && (
+                    <span
+                      class="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-plum-300"
+                      aria-hidden="true"
+                    />
+                  )}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-1">
+      <ul class="hidden items-center gap-1 sm:flex" aria-label="Social links">
+        {
+          socials.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                class="flex h-9 w-9 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+                aria-label={s.label}
+                {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                <Icon name={s.icon} size={18} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a href="/contact" class="hire-btn is-sm ml-2 hidden sm:inline-flex"><b>Hire me!</b></a>
+      <button
+        type="button"
+        class="ml-1 flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-menu-toggle
+      >
+        <span class="sr-only" data-menu-label>Open menu</span>
+        <Icon name="menu" size={22} data-menu-open-icon />
+        <Icon name="close" size={22} class="hidden" data-menu-close-icon />
+      </button>
+    </div>
+  </Container>
+
+  <div id="mobile-nav" class="border-t border-white/10 bg-bar md:hidden" hidden>
+    <Container size="wide" class="pt-2 pb-6">
+      <nav aria-label="Mobile">
+        <ul class="flex flex-col">
+          {
+            navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <li>
+                  <a
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                    class:list={[
+                      "flex items-center justify-between border-b border-white/10 py-4 text-2xl font-bold tracking-tight lowercase",
+                      active ? "text-white" : "text-white/75 hover:text-white",
+                    ]}
+                  >
+                    <span>
+                      {link.label}
+                      <span class:list={[active ? "text-plum-300" : "text-transparent"]} aria-hidden="true">
+                        .
+                      </span>
+                    </span>
+                    <Icon name="arrowRight" size={20} class="text-white/40" />
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+      <ul class="mt-6 flex items-center gap-2" aria-label="Social links">
+        {
+          socials.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                class="flex h-11 w-11 items-center justify-center rounded-full bg-white/5 text-white/80 hover:bg-white/10 hover:text-white"
+                aria-label={s.label}
+                {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                <Icon name={s.icon} size={18} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const btn = document.querySelector("[data-menu-toggle]");
+    const panel = document.getElementById("mobile-nav");
+    if (!btn || !panel) return;
+    const label = btn.querySelector("[data-menu-label]");
+    const openIcon = btn.querySelector("[data-menu-open-icon]");
+    const closeIcon = btn.querySelector("[data-menu-close-icon]");
+
+    const setOpen = (open) => {
+      btn.setAttribute("aria-expanded", String(open));
+      panel.hidden = !open;
+      if (label) label.textContent = open ? "Close menu" : "Open menu";
+      openIcon?.classList.toggle("hidden", open);
+      closeIcon?.classList.toggle("hidden", !open);
+    };
+
+    btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+
+    // Close when the viewport grows past the mobile breakpoint
+    const mq = window.matchMedia("(min-width: 48rem)");
+    mq.addEventListener?.("change", (e) => e.matches && setOpen(false));
+  })();
+</script>

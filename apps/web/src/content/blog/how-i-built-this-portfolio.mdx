@@ -1,0 +1,43 @@
+---
+title: "How I built this portfolio"
+date: 2026-11-30
+summary: "The stack, the structure and the small details behind this site."
+---
+
+{/* PLACEHOLDER post: a starting point for a real case study about this site. */}
+
+Every portfolio is also a project, so here's a quick look at how this one works.
+
+## The stack
+
+The site is built with **Astro** and **Tailwind CSS**. Every page is generated
+ahead of time as plain HTML, so it loads fast and needs almost no JavaScript.
+
+- Projects and blog posts are Markdown files, so adding one never means
+  touching layout code.
+- Posts like this one are written in **MDX**: Markdown that can also include
+  components.
+- An RSS feed and a sitemap are generated automatically.
+
+## The details
+
+Accessibility was part of the plan from the start:
+
+1. Every page has a "Skip to content" link and visible focus styles.
+2. Animations switch off when you ask your device to reduce motion.
+3. Text colours are chosen for readable contrast.
+
+```md
+---
+title: "My new project"
+category: frontend
+summary: "One sentence about it."
+tags: ["Astro", "Tailwind CSS"]
+---
+
+The story of the project goes here.
+```
+
+## What's next
+
+I'll keep adding real projects and writing about them here.

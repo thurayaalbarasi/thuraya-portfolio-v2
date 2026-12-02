@@ -1,0 +1,50 @@
+---
+/** Latest 2 published blog posts, newest first, as date | title + summary | arrow rows. */
+import { getCollection } from "astro:content";
+import Container from "@/components/shared/Container.astro";
+import Icon from "@/components/shared/Icon.astro";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+---
+
+{
+  posts.length > 0 && (
+    <section class="py-16 sm:py-24" aria-labelledby="latest-posts-title">
+      <Container size="narrow">
+        <h2 id="latest-posts-title" class="text-headline font-extrabold text-ink text-center">
+          From the blog
+        </h2>
+        <ul class="mt-10 border-t border-line sm:mt-14">
+          {posts.map((post, i) => (
+            <li class="reveal border-b border-line" style={`--reveal-delay: ${i * 100}ms`}>
+              <a
+                href={`/blog/${post.id}`}
+                class="group grid gap-1 py-5 sm:grid-cols-[8rem_1fr_auto] sm:items-baseline sm:gap-4"
+              >
+                <time datetime={post.data.date.toISOString()} class="text-sm text-muted-ink tabular-nums">
+                  {formatDate(post.data.date)}
+                </time>
+                <div>
+                  <h3 class="text-lg font-bold text-ink transition-colors duration-200 group-hover:text-brand">
+                    {post.data.title}
+                  </h3>
+                  <p class="mt-1 text-[0.9375rem] text-body">{post.data.summary}</p>
+                </div>
+                <Icon
+                  name="arrowUpRight"
+                  size={20}
+                  class="hidden self-center text-subtle transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand motion-reduce:transition-none sm:block"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  )
+}

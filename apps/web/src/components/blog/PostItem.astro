@@ -1,0 +1,50 @@
+---
+/**
+ * One row in the blog list: date | title + summary | arrow.
+ * The title link is stretched over the whole row.
+ * Props:
+ *  - post:  CollectionEntry<"blog">
+ *  - class: extra classes on the <li>
+ * Other attributes (e.g. style="--reveal-delay: 80ms") pass through.
+ */
+import Icon from "@/components/shared/Icon.astro";
+import { formatDate } from "./posts.js";
+
+const { post, class: className = "", ...rest } = Astro.props;
+const { title, date, summary } = post.data;
+---
+
+<li
+  class:list={[
+    "post-item group relative grid items-baseline gap-2 border-b border-line py-5 first:border-t sm:grid-cols-[10rem_1fr_auto] sm:gap-4",
+    className,
+  ]}
+  {...rest}
+>
+  <time datetime={date.toISOString()} class="text-sm text-muted-ink tabular-nums">{formatDate(date)}</time>
+  <div>
+    <h2 class="text-lg font-bold text-ink transition-colors duration-200 group-hover:text-brand">
+      <a href={`/blog/${post.id}/`} class="after:absolute after:inset-0">
+        {title}
+      </a>
+    </h2>
+    <p class="mt-1 text-[0.9375rem] text-body">{summary}</p>
+  </div>
+  <Icon
+    name="arrowUpRight"
+    size={20}
+    class="hidden self-center text-subtle transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand motion-reduce:transition-none sm:block"
+  />
+</li>
+
+<style>
+  /* Move the focus ring from the stretched link to the whole row */
+  .post-item a:focus-visible {
+    outline: none;
+  }
+  .post-item:has(a:focus-visible) {
+    outline: 2px solid var(--color-plum);
+    outline-offset: 4px;
+    border-radius: var(--radius-card);
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageTitle from "@/components/shared/PageTitle.astro";
+import Button from "@/components/shared/Button.astro";
+import CallToAction from "@/components/shared/CallToAction.astro";
+import Values from "@/components/about/Values.astro";
+import Services from "@/components/about/Services.astro";
+import Skills from "@/components/about/Skills.astro";
+import Experience from "@/components/about/Experience.astro";
+import Process from "@/components/about/Process.astro";
+import { site } from "@/data/site.js";
+
+const hasResume = Boolean(site.resumeUrl) && site.resumeUrl !== "#";
+---
+
+<BaseLayout
+  title="about"
+  description={`About ${site.name}: freelance frontend developer from ${site.location}, working remotely with clients worldwide on websites, desktop apps and digital marketing.`}
+>
+  <PageTitle title="about" intro={site.intro}>
+    <a href="/contact" class="hire-btn"><b>Hire me!</b></a>
+    <Button href="/work" variant="ghost" icon="arrowRight">See my work</Button>
+    {
+      hasResume && (
+        <Button href={site.resumeUrl} variant="outline" iconLeft="download" download>
+          Résumé
+        </Button>
+      )
+    }
+  </PageTitle>
+
+  <Values />
+  <Services />
+  <Skills />
+  <Experience />
+  <Process />
+  <CallToAction title="let's build something together" />
+</BaseLayout>

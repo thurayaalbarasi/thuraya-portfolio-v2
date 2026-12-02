@@ -1,0 +1,37 @@
+---
+/** "What I do": the three services from data/services.js with round tinted icons. */
+import Container from "@/components/shared/Container.astro";
+import Icon from "@/components/shared/Icon.astro";
+import { services } from "@/data/services.js";
+
+// Full class strings per service id (never build Tailwind classes dynamically).
+const iconTints = new Map([
+  ["frontend", "bg-forest-50 text-brand"],
+  ["desktop", "bg-mint-soft text-forest-700"],
+  ["marketing", "bg-plum-50 text-plum"],
+]);
+---
+
+<section class="py-16 sm:py-24" aria-labelledby="services-title">
+  <Container>
+    <h2 id="services-title" class="text-headline font-extrabold text-ink text-center">What I do</h2>
+    <ul class="mt-10 grid gap-10 sm:mt-14 md:grid-cols-3 lg:gap-12">
+      {
+        services.map((service, i) => (
+          <li class="reveal" style={`--reveal-delay: ${i * 100}ms`}>
+            <span
+              class:list={[
+                "inline-flex h-14 w-14 items-center justify-center rounded-full",
+                iconTints.get(service.id) ?? "bg-forest-50 text-brand",
+              ]}
+            >
+              <Icon name={service.icon} size={26} />
+            </span>
+            <h3 class="mt-5 text-xl font-bold text-ink">{service.title}</h3>
+            <p class="mt-2 leading-relaxed text-body">{service.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>

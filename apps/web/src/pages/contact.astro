@@ -1,0 +1,29 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageTitle from "@/components/shared/PageTitle.astro";
+import Container from "@/components/shared/Container.astro";
+import ContactDetails from "@/components/contact/ContactDetails.astro";
+import ContactForm from "@/components/contact/ContactForm.astro";
+import { site } from "@/data/site.js";
+
+const description = `Get in touch with ${site.name}, a freelance frontend developer from ${site.location}. Available for freelance projects, remote and worldwide.`;
+---
+
+<BaseLayout title="contact" description={description}>
+  <PageTitle
+    title="contact"
+    intro="Have a project in mind? I'm available for freelance work: websites, web apps, C# desktop tools and digital marketing. Tell me a little about it and I'll get back to you."
+  />
+
+  <section class="pb-16 sm:pb-24" aria-label="Contact details and form">
+    <Container>
+      <div class="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-12">
+        <ContactDetails class="reveal" />
+        <ContactForm
+          class="reveal rounded-card border border-line bg-surface p-6 shadow-card sm:p-8"
+          style="--reveal-delay: 120ms"
+        />
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

@@ -1,0 +1,39 @@
+---
+/**
+ * Intro + working values on the About page (data: values in src/data/services.js).
+ */
+import Container from "@/components/shared/Container.astro";
+import Icon from "@/components/shared/Icon.astro";
+import { values } from "@/data/services.js";
+---
+
+<section class="bg-band py-16 sm:py-24" aria-labelledby="about-values">
+  <Container>
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <div class="reveal">
+        <h2 id="about-values" class="text-headline font-extrabold text-ink">A little about me</h2>
+        <p class="mt-5 text-lead font-light text-body">
+          I work remotely with clients all over the world. Most of my time goes into frontend development,
+          and my background in C# and digital marketing means I think about the whole product: how it works,
+          how it feels, and how it reaches the right people.
+        </p>
+      </div>
+
+      <ul class="grid gap-8 sm:grid-cols-3 lg:grid-cols-1 lg:gap-7">
+        {
+          values.map((value, i) => (
+            <li class="reveal flex gap-4" style={`--reveal-delay: ${i * 90}ms`}>
+              <span class="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest-50 text-brand">
+                <Icon name="check" size={20} />
+              </span>
+              <span>
+                <span class="block text-lg font-bold text-ink">{value.title}</span>
+                <span class="mt-1 block text-[0.9375rem] leading-relaxed font-light text-body">{value.text}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Container>
+</section>

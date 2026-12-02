@@ -1,0 +1,50 @@
+---
+/**
+ * Skills & tools on the About page (data: src/data/skills.js).
+ */
+import Container from "@/components/shared/Container.astro";
+import Tag from "@/components/shared/Tag.astro";
+import { skillGroups, tools } from "@/data/skills.js";
+---
+
+<section class="bg-band py-16 sm:py-24" aria-labelledby="skills">
+  <Container>
+    <h2 id="skills" class="reveal text-headline font-extrabold text-ink">Skills &amp; tools</h2>
+
+    <div class="mt-10 space-y-12">
+      {
+        skillGroups.map((group) => (
+          <div class="reveal">
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h3 class="text-xl font-bold text-ink">{group.title}</h3>
+              <p class="text-sm text-muted-ink">{group.description}</p>
+            </div>
+            <ul class="mt-5 grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-4">
+              {group.skills.map((skill) => (
+                <li class="flex items-center gap-[0.9rem] rounded-card border border-line bg-surface px-4 py-[0.9rem] transition-colors duration-200 hover:border-forest-300">
+                  <span
+                    class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-card bg-forest-50 font-mono text-[0.9375rem] font-bold text-brand"
+                    aria-hidden="true"
+                  >
+                    {skill.abbr}
+                  </span>
+                  <span>
+                    <span class="block text-[0.9375rem] leading-snug font-semibold text-ink">{skill.name}</span>
+                    <span class="block text-[0.8125rem] leading-snug text-muted-ink">{skill.note}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+
+      <div class="reveal">
+        <h3 class="text-xl font-bold text-ink">Also in my toolbox</h3>
+        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tools">
+          {tools.map((tool) => <Tag as="li">{tool}</Tag>)}
+        </ul>
+      </div>
+    </div>
+  </Container>
+</section>
