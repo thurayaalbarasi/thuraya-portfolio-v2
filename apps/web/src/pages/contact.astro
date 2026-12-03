@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/layout/Header.astro";
+import Footer from "@/components/layout/Footer.astro";
 import PageTitle from "@/components/shared/PageTitle.astro";
 import Container from "@/components/shared/Container.astro";
 import ContactDetails from "@/components/contact/ContactDetails.astro";
@@ -10,7 +12,9 @@ const description = `Get in touch with ${site.name}, a freelance frontend develo
 ---
 
 <BaseLayout title="contact" description={description}>
+  <Header slot="header" />
   <PageTitle
+    dot={false}
     title="contact"
     intro="Have a project in mind? I'm available for freelance work: websites, web apps, C# desktop tools and digital marketing. Tell me a little about it and I'll get back to you."
   />
@@ -26,4 +30,5 @@ const description = `Get in touch with ${site.name}, a freelance frontend develo
       </div>
     </Container>
   </section>
+  <Footer slot="footer" />
 </BaseLayout>

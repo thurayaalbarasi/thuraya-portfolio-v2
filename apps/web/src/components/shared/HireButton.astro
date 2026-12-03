@@ -1,0 +1,13 @@
+---
+/**
+ * "Hire me!" pill with the corner fold (styles: .hire-btn in global.css).
+ * Props:
+ *  - href:  link target, default "/contact"
+ *  - label: button text, default "Hire me!"
+ *  - size:  "md" (default) | "sm"
+ *  - class: extra classes
+ */
+const { href = "/contact", label = "Hire me!", size = "md", class: className = "" } = Astro.props;
+---
+
+<a href={href} class:list={["hire-btn", size === "sm" && "is-sm", className]}><b>{label}</b></a>

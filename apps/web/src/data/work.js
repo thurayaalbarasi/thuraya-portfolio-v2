@@ -2,9 +2,9 @@
 // `slug` becomes /work/<slug>. Folder colours come from the site palette.
 
 export const workCategories = [
-  { id: 'frontend', label: 'Frontend / Web', color: '#1b6149' }, // forest-600
-  { id: 'desktop', label: 'Desktop App', color: '#e3b866' }, // sand
-  { id: 'marketing', label: 'Digital Marketing', color: '#7d1f3a' } // plum-600
+  { id: 'frontend', label: 'Frontend / Web', color: '#9b2c2c' }, // primary red
+  { id: 'desktop', label: 'Desktop App', color: '#7f1d1d' }, // dark red (forest-800)
+  { id: 'marketing', label: 'Digital Marketing', color: '#b45309' } // amber accent (plum-600)
 ];
 
 export const projects = [

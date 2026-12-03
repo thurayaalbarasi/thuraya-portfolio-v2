@@ -55,7 +55,7 @@ export default function WorkSection({ hrefBase = '/work/' }) {
         <RubberSegment items={options} value={filter} onChange={setFilter} aria-label="Filter projects" />
       </div>
 
-      <div className={`work-folders${single ? ' is-single' : ''}`}>
+      <div className={single ? 'work-folders is-single' : 'work-folders'}>
         {shown.map(category => {
           const list = projects.filter(p => p.category === category.id);
           return (

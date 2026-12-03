@@ -1,0 +1,22 @@
+language js
+
+// no-raw-values: use theme tokens (bg-primary, text-ink, var(--primary)…)
+// instead of raw hex colours or arbitrary Tailwind values in JS/TS strings.
+or {
+  JsStringLiteralExpression() as $value where {
+    $value <: r".*#[0-9a-fA-F]{3,8}\b.*",
+    register_diagnostic(
+      span = $value,
+      message = "Raw hex colour. Use a theme token (e.g. var(--primary) or a Tailwind colour class) instead.",
+      severity = "warn"
+    )
+  },
+  JsStringLiteralExpression() as $value where {
+    $value <: r".*\b[a-z-]+-\[[^\]]+\].*",
+    register_diagnostic(
+      span = $value,
+      message = "Arbitrary Tailwind value. Add a token to the @theme in global.css and use its class instead.",
+      severity = "warn"
+    )
+  }
+}

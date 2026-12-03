@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/layout/Header.astro";
+import Footer from "@/components/layout/Footer.astro";
 import Container from "@/components/shared/Container.astro";
 import PageTitle from "@/components/shared/PageTitle.astro";
 import Button from "@/components/shared/Button.astro";
@@ -14,6 +16,7 @@ const posts = await getPosts();
   title="blog"
   description="Notes from Thuraya, a freelance frontend developer in Benghazi, Libya: frontend techniques, accessibility, tools and lessons from client work."
 >
+  <Header slot="header" />
   <PageTitle
     title="blog"
     intro="Notes on what I'm learning and building: frontend techniques, accessibility fixes, small experiments and lessons from freelance work."
@@ -38,4 +41,5 @@ const posts = await getPosts();
   </section>
 
   <CallToAction />
+  <Footer slot="footer" />
 </BaseLayout>

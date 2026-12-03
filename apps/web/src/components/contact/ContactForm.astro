@@ -26,13 +26,13 @@ const projectTypes = ["Website or web app", "Desktop application", "Digital mark
 
 const labelClass = "block text-sm font-semibold text-ink";
 const fieldClass =
-  "mt-1.5 block w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[0.9375rem] font-normal text-ink placeholder:font-light placeholder:text-muted-ink transition-[border-color,box-shadow] duration-150 focus:border-brand focus:shadow-[0_0_0_3px_var(--color-forest-100)] focus:outline-none aria-[invalid=true]:border-plum";
+  "mt-1.5 block w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-15 font-normal text-ink placeholder:font-light placeholder:text-muted-ink transition-colors duration-150 focus:border-brand focus:ring-3 focus:ring-forest-100 focus:outline-none aria-[invalid=true]:border-plum";
 const errorClass = "mt-1.5 text-sm font-medium text-plum";
 ---
 
 <div class:list={[className]} {...rest}>
   <h2 id="contact-form-title" class="text-xl font-bold text-ink lowercase">tell me about your project</h2>
-  <p class="mt-2 text-[0.9375rem] text-body">All fields are required.</p>
+  <p class="mt-2 text-15 text-body">All fields are required.</p>
 
   <form
     class="mt-6 grid gap-5"

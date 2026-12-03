@@ -12,6 +12,8 @@ export default defineConfig({
   // PLACEHOLDER: set your real domain (also site.url in src/data/site.js)
   site: "https://example.com",
   output: "static",
+  // Hide the Astro dev toolbar at the bottom of the page during npm run dev
+  devToolbar: { enabled: false },
   adapter: vercel(),
   integrations: [
     react(),

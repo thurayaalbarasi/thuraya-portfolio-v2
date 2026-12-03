@@ -1,5 +1,8 @@
 ---
+import HireButton from "@/components/shared/HireButton.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/layout/Header.astro";
+import Footer from "@/components/layout/Footer.astro";
 import PageTitle from "@/components/shared/PageTitle.astro";
 import Button from "@/components/shared/Button.astro";
 import CallToAction from "@/components/shared/CallToAction.astro";
@@ -17,8 +20,9 @@ const hasResume = Boolean(site.resumeUrl) && site.resumeUrl !== "#";
   title="about"
   description={`About ${site.name}: freelance frontend developer from ${site.location}, working remotely with clients worldwide on websites, desktop apps and digital marketing.`}
 >
+  <Header slot="header" />
   <PageTitle title="about" intro={site.intro}>
-    <a href="/contact" class="hire-btn"><b>Hire me!</b></a>
+    <HireButton />
     <Button href="/work" variant="ghost" icon="arrowRight">See my work</Button>
     {
       hasResume && (
@@ -35,4 +39,5 @@ const hasResume = Boolean(site.resumeUrl) && site.resumeUrl !== "#";
   <Experience />
   <Process />
   <CallToAction title="let's build something together" />
+  <Footer slot="footer" />
 </BaseLayout>

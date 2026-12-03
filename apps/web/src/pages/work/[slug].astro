@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/layout/Header.astro";
+import Footer from "@/components/layout/Footer.astro";
 import Container from "@/components/shared/Container.astro";
 import Tag from "@/components/shared/Tag.astro";
 import Button from "@/components/shared/Button.astro";
@@ -30,6 +32,7 @@ const hasLinks = Boolean(links.live || links.code);
 ---
 
 <BaseLayout title={title} description={summary} image={image} ogType="article">
+  <Header slot="header" />
   <article aria-labelledby="project-title">
     <header class="pt-12 pb-10 sm:pt-16 sm:pb-14">
       <Container size="narrow">
@@ -126,4 +129,5 @@ const hasLinks = Boolean(links.live || links.code);
   <ProjectNav prev={prev} next={next} />
 
   <CallToAction />
+  <Footer slot="footer" />
 </BaseLayout>
