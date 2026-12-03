@@ -22,12 +22,6 @@ const { class: className = "" } = Astro.props;
               ]}
             >
               {link.label}
-              {active && (
-                <span
-                  class="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-plum-300"
-                  aria-hidden="true"
-                />
-              )}
             </a>
           </li>
         );
