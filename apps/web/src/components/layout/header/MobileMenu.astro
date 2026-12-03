@@ -31,12 +31,7 @@ const { id = "mobile-nav" } = Astro.props;
                     active ? "text-white" : "text-white/75 hover:text-white",
                   ]}
                 >
-                  <span>
-                    {link.label}
-                    <span class:list={[active ? "text-plum-300" : "text-transparent"]} aria-hidden="true">
-                      .
-                    </span>
-                  </span>
+                  <span>{link.label}</span>
                   <Icon name="arrowRight" size={20} class="text-white/40" />
                 </a>
               </li>

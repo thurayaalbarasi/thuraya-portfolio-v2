@@ -4,7 +4,6 @@ import Header from "@/components/layout/Header.astro";
 import Footer from "@/components/layout/Footer.astro";
 import Container from "@/components/shared/Container.astro";
 import PageTitle from "@/components/shared/PageTitle.astro";
-import Button from "@/components/shared/Button.astro";
 import CallToAction from "@/components/shared/CallToAction.astro";
 import PostItem from "@/components/blog/PostItem.astro";
 import { getPosts } from "@/components/blog/posts.js";
@@ -20,9 +19,7 @@ const posts = await getPosts();
   <PageTitle
     title="blog"
     intro="Notes on what I'm learning and building: frontend techniques, accessibility fixes, small experiments and lessons from freelance work."
-  >
-    <Button href="/rss.xml" variant="outline" size="sm" iconLeft="rss">Subscribe via RSS</Button>
-  </PageTitle>
+  />
 
   <section class="pb-8 sm:pb-12" aria-label="All posts">
     <Container size="narrow">

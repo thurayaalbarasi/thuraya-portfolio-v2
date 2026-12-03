@@ -27,11 +27,12 @@ export default function WorkSection({ hrefBase = '/work/' }) {
   const [filter, setFilter] = useState('all');
   const narrow = useNarrow();
   const single = filter !== 'all';
-  const shown = single ? workCategories.filter(c => c.id === filter) : workCategories;
+  const used = workCategories.filter(c => projects.some(p => p.category === c.id));
+  const shown = single ? used.filter(c => c.id === filter) : used;
 
   const options = [
     { value: 'all', label: 'All' },
-    ...workCategories.map(c => ({ value: c.id, label: c.label }))
+    ...used.map(c => ({ value: c.id, label: c.label }))
   ];
 
   return (
