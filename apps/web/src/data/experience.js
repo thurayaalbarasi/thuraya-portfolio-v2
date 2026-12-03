@@ -24,10 +24,4 @@ export const experience = [
     place: "Client projects", // PLACEHOLDER
     text: "Built C# / .NET tools for stock tracking and reporting.", // PLACEHOLDER
   },
-  {
-    period: "2022", // PLACEHOLDER
-    title: "Degree or course name", // PLACEHOLDER
-    place: "University or school", // PLACEHOLDER
-    text: "Add your education or a relevant course here.", // PLACEHOLDER
-  },
 ];

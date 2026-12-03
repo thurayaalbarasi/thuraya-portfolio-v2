@@ -8,9 +8,15 @@
 
 .work-filter {
   display: flex;
-  justify-content: center;
+  justify-content: safe center;
   overflow-x: auto;
   padding: 4px;
+}
+
+/* Never squash the labels into each other: scroll sideways instead. */
+.work-filter .rubber-segment {
+  flex-shrink: 0;
+  max-width: none;
 }
 
 .work-folders {

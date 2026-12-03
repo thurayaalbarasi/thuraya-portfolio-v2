@@ -27,18 +27,24 @@ export default function WorkSection({ hrefBase = '/work/' }) {
   const [filter, setFilter] = useState('all');
   const narrow = useNarrow();
   const single = filter !== 'all';
-  const used = workCategories.filter(c => projects.some(p => p.category === c.id));
-  const shown = single ? used.filter(c => c.id === filter) : used;
+  const shown = single ? workCategories.filter(c => c.id === filter) : workCategories;
 
+  // Short labels and the small size on phones, so the filter fits at 360px.
   const options = [
     { value: 'all', label: 'All' },
-    ...used.map(c => ({ value: c.id, label: c.label }))
+    ...workCategories.map(c => ({ value: c.id, label: narrow ? c.short : c.label }))
   ];
 
   return (
     <div className="work-section">
       <div className="work-filter">
-        <RubberSegment items={options} value={filter} onChange={setFilter} aria-label="Filter projects" />
+        <RubberSegment
+          items={options}
+          value={filter}
+          onChange={setFilter}
+          size={narrow ? 'sm' : 'md'}
+          aria-label="Filter projects"
+        />
       </div>
 
       <div className={single ? 'work-folders is-single' : 'work-folders'}>
@@ -67,7 +73,9 @@ export default function WorkSection({ hrefBase = '/work/' }) {
               <figcaption>
                 <strong>{category.label}</strong>
                 <span>
-                  {list.length} {list.length === 1 ? 'project' : 'projects'} · click to open
+                  {list.length === 0
+                    ? 'Coming soon'
+                    : `${list.length} ${list.length === 1 ? 'project' : 'projects'} · click to open`}
                 </span>
               </figcaption>
             </figure>

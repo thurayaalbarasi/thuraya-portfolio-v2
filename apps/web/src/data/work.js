@@ -5,11 +5,11 @@
 
 export const workCategories = [
   // biome-ignore lint/plugin: WebGL folder needs a real hex colour (primary red)
-  { id: 'frontend', label: 'Frontend / Web', color: '#9b2c2c' },
+  { id: 'frontend', label: 'Frontend / Web', short: 'Web', color: '#9b2c2c' },
   // biome-ignore lint/plugin: WebGL folder needs a real hex colour (dark red, forest-800)
-  { id: 'desktop', label: 'Desktop App', color: '#7f1d1d' },
+  { id: 'desktop', label: 'Desktop App', short: 'Desktop', color: '#7f1d1d' },
   // biome-ignore lint/plugin: WebGL folder needs a real hex colour (amber accent, plum-700)
-  { id: 'marketing', label: 'Digital Marketing', color: '#b45309' }
+  { id: 'marketing', label: 'Digital Marketing', short: 'Marketing', color: '#b45309' }
 ];
 
 // biome-ignore lint/plugin: WebGL folder needs a real hex colour (paper)
