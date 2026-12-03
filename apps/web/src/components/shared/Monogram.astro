@@ -8,10 +8,10 @@ const { class: className = "" } = Astro.props;
 ---
 
 <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" class:list={["shrink-0", className]}>
-  <circle cx="24" cy="24" r="24" fill="#ffffff"></circle>
-  <path d="M24 0a24 24 0 0 1 0 48z" fill="#f0ebe8"></path>
-  <circle cx="35" cy="14" r="5" fill="#f4a859" opacity="0.55"></circle>
-  <path d="M14 15.5h20" stroke="#9b2c2c" stroke-width="5" stroke-linecap="round" fill="none"></path>
-  <path d="M24 16v17.5" stroke="#9b2c2c" stroke-width="5" stroke-linecap="round" fill="none"></path>
-  <circle cx="31.5" cy="33" r="2.6" fill="#b45309"></circle>
+  <circle cx="24" cy="24" r="24" class="fill-white"></circle>
+  <path d="M24 0a24 24 0 0 1 0 48z" class="fill-band"></path>
+  <circle cx="35" cy="14" r="5" class="fill-plum-300" opacity="0.55"></circle>
+  <path d="M14 15.5h20" class="stroke-brand" stroke-width="5" stroke-linecap="round" fill="none"></path>
+  <path d="M24 16v17.5" class="stroke-brand" stroke-width="5" stroke-linecap="round" fill="none"></path>
+  <circle cx="31.5" cy="33" r="2.6" class="fill-plum-700"></circle>
 </svg>

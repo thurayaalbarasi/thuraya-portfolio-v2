@@ -1,9 +1,9 @@
 .work-section {
-  --ws-ink: #1a1a1a;
-  --ws-body: #57534e;
-  --ws-muted: #67625d;
-  --ws-primary: #9b2c2c;
-  --ws-plum: #b45309;
+  --ws-ink: var(--color-ink);
+  --ws-body: var(--color-body);
+  --ws-muted: var(--color-muted-ink);
+  --ws-primary: var(--color-brand);
+  --ws-plum: var(--color-plum-700);
 }
 
 .work-filter {
@@ -106,7 +106,7 @@
   color: var(--ws-muted);
   font-size: calc(6.5px * var(--folder-scale));
   font-weight: 500;
-  border-top: 1px solid #f5e8d2;
+  border-top: 1px solid var(--color-line);
   padding-top: calc(4px * var(--folder-scale));
 }
 

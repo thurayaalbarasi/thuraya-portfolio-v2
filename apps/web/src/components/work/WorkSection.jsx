@@ -1,24 +1,9 @@
 import { useEffect, useState } from 'react';
 import Folder from '../ui/Folder';
 import RubberSegment from '../ui/RubberSegment';
-import { projects, workCategories } from '../../data/work';
+import ProjectCard from './ProjectCard';
+import { folderPaperColor, projects, workCategories } from '../../data/work';
 import './WorkSection.css';
-
-/** One project as a sheet of paper inside a folder. */
-function ProjectSheet({ project, href }) {
-  return (
-    <div className="work-sheet">
-      <span className="work-sheet-year">{project.year}</span>
-      <span className="work-sheet-title">{project.title}</span>
-      <span className="work-sheet-text">{project.summary}</span>
-      {project.result && <span className="work-sheet-result">{project.result}</span>}
-      <span className="work-sheet-tags">{project.tags.join(' · ')}</span>
-      <a className="work-sheet-link" href={href}>
-        Case study →
-      </a>
-    </div>
-  );
-}
 
 const useNarrow = () => {
   const [narrow, setNarrow] = useState(false);
@@ -63,7 +48,7 @@ export default function WorkSection({ hrefBase = '/work/' }) {
               <Folder
                 label={category.label}
                 color={category.color}
-                paperColor="#ffffff"
+                paperColor={folderPaperColor}
                 theme="light"
                 mode="flap"
                 variant="solid"
@@ -76,7 +61,7 @@ export default function WorkSection({ hrefBase = '/work/' }) {
                 intro
                 draggable
                 zoomOnClick
-                items={list.map(p => ({ title: p.title, content: <ProjectSheet project={p} href={`${hrefBase}${p.slug}`} /> }))}
+                items={list.map(p => ({ title: p.title, content: <ProjectCard project={p} href={`${hrefBase}${p.slug}`} /> }))}
               />
               <figcaption>
                 <strong>{category.label}</strong>

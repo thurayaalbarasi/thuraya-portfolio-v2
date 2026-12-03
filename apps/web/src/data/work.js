@@ -1,11 +1,19 @@
 // Projects shown in the work section. One folder per category.
 // `slug` becomes /work/<slug>. Folder colours come from the site palette.
+// The folders are drawn with WebGL, which parses real colour values, so these stay hex.
+// They are the only raw colours allowed outside global.css: keep them in step with the theme.
 
 export const workCategories = [
-  { id: 'frontend', label: 'Frontend / Web', color: '#9b2c2c' }, // primary red
-  { id: 'desktop', label: 'Desktop App', color: '#7f1d1d' }, // dark red (forest-800)
-  { id: 'marketing', label: 'Digital Marketing', color: '#b45309' } // amber accent (plum-600)
+  // biome-ignore lint/plugin: WebGL folder needs a real hex colour (primary red)
+  { id: 'frontend', label: 'Frontend / Web', color: '#9b2c2c' },
+  // biome-ignore lint/plugin: WebGL folder needs a real hex colour (dark red, forest-800)
+  { id: 'desktop', label: 'Desktop App', color: '#7f1d1d' },
+  // biome-ignore lint/plugin: WebGL folder needs a real hex colour (amber accent, plum-700)
+  { id: 'marketing', label: 'Digital Marketing', color: '#b45309' }
 ];
+
+// biome-ignore lint/plugin: WebGL folder needs a real hex colour (paper)
+export const folderPaperColor = '#ffffff';
 
 export const projects = [
   {

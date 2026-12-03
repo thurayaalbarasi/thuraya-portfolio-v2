@@ -364,7 +364,7 @@
   background-color: var(--color-plum);
   border: none;
   border-radius: 999px;
-  color: #ffffff;
+  color: var(--color-white);
   cursor: pointer;
   overflow: hidden;
   white-space: nowrap;

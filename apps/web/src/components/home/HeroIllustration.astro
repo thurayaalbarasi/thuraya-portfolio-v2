@@ -13,20 +13,20 @@ const { portrait = "", alt = "", class: className = "" } = Astro.props;
 
 <div class:list={["relative aspect-square w-full", className]}>
   <svg viewBox="0 0 320 320" class="h-full w-full" aria-hidden="true">
-    <circle cx="160" cy="160" r="150" fill="#f0ebe8"></circle>
-    <path d="M160 10a150 150 0 0 1 0 300z" fill="#fdf2d6"></path>
-    <circle cx="160" cy="160" r="104" fill="#9b2c2c"></circle>
-    <path d="M118 120h84v18h-32v68h-20v-68h-32z" fill="#fff"></path>
-    <circle cx="203" cy="198" r="11" fill="#f4a859"></circle>
-    <g fill="none" stroke="#9b2c2c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="160" cy="160" r="150" class="fill-band"></circle>
+    <path d="M160 10a150 150 0 0 1 0 300z" class="fill-plum-50"></path>
+    <circle cx="160" cy="160" r="104" class="fill-brand"></circle>
+    <path d="M118 120h84v18h-32v68h-20v-68h-32z" class="fill-white"></path>
+    <circle cx="203" cy="198" r="11" class="fill-plum-300"></circle>
+    <g fill="none" class="stroke-brand" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M44 120l-16 16 16 16"></path>
       <path d="M70 120l16 16-16 16"></path>
     </g>
-    <rect x="238" y="98" width="46" height="30" rx="6" fill="#edbb64"></rect>
-    <path d="M246 122l10-10 8 6 12-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
-    <circle cx="72" cy="232" r="9" fill="#ef958e"></circle>
-    <circle cx="252" cy="230" r="14" fill="#fef3c7"></circle>
-    <circle cx="252" cy="230" r="6" fill="#b45309"></circle>
+    <rect x="238" y="98" width="46" height="30" rx="6" class="fill-sand"></rect>
+    <path d="M246 122l10-10 8 6 12-12" fill="none" class="stroke-white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+    <circle cx="72" cy="232" r="9" class="fill-forest-300"></circle>
+    <circle cx="252" cy="230" r="14" class="fill-plum-100"></circle>
+    <circle cx="252" cy="230" r="6" class="fill-plum-700"></circle>
   </svg>
   {
     portrait && (
