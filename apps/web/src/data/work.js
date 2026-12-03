@@ -22,15 +22,15 @@ export const projects = [
     title: 'Service Affairs: National Safety Authority',
     category: 'desktop',
     year: '2025–26',
-    summary: 'A desktop project for the Service Affairs office of the National Safety Authority, Eastern Region Branch. Four months, September 2025 to January 2026.',
-    tags: ['Desktop App']
+    summary: 'A desktop application that moved the Service Affairs office of the National Safety Authority, Eastern Region Branch, from paper forms to an automated workflow.',
+    tags: ['C#', 'WPF', 'Windows Forms', 'SQL Server']
   },
   {
     slug: 'fashion-designer-social-media',
     title: 'Social Media for a Fashion Designer',
     category: 'marketing',
     year: 'Ongoing',
-    summary: "I'm the social media specialist for a fashion designer's account.",
-    tags: ['Social Media']
+    summary: "I'm the social media specialist for a fashion designer, writing posts and captions for Instagram and Facebook.",
+    tags: ['Instagram', 'Facebook', 'Content Writing']
   }
 ];
