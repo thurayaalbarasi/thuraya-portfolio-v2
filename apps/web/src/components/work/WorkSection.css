@@ -111,6 +111,7 @@
 }
 
 .work-sheet-link {
+  position: relative;
   color: var(--ws-primary);
   font-size: calc(7px * var(--folder-scale));
   font-weight: 700;
@@ -124,4 +125,11 @@
 /* Only follow the link once the folder is open, so a click on a closed folder just opens it */
 .folder-root:not([data-open]) .work-sheet-link {
   pointer-events: none;
+}
+
+/* The link text is tiny on the paper; widen only the tap area to about 24px, not the look */
+.work-sheet-link::after {
+  content: "";
+  position: absolute;
+  inset: -6px -8px;
 }

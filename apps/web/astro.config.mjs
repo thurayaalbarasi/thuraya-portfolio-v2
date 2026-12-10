@@ -9,8 +9,7 @@ import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  // PLACEHOLDER: set your real domain (also site.url in src/data/site.js)
-  site: "https://example.com",
+  site: "https://portfolio-rho-rose-55.vercel.app",
   output: "static",
   adapter: vercel(),
   integrations: [

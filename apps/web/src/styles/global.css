@@ -313,6 +313,8 @@
   transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 .hire-btn > * {
+  /* the base "b, strong" rule paints bold text dark; keep the button's light text */
+  color: inherit;
   position: relative;
 }
 .hire-btn::before {
