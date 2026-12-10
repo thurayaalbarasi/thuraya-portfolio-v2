@@ -1,88 +1,56 @@
-# thuraya-portfolio-v2
+# Thuraya: portfolio
 
-This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines Astro, and more.
+My personal site as a freelance frontend developer: home, about, work (case studies), blog and contact.
+Built with Astro, Tailwind and a few React components.
 
-## Features
+Live: not deployed yet (set this to the Vercel URL after the first deploy).
 
-- **TypeScript** - For type safety and improved developer experience
-- **Astro** - The web framework for content-driven websites
-- **TailwindCSS** - Utility-first CSS for rapid UI development
-- **Biome** - Linting and formatting
-- **Vite+** - Unified Vite toolchain, workspace task runner, linting, and formatting
+## How do I run it?
 
-## Getting Started
-
-First, install the dependencies:
+You need [Bun](https://bun.sh) 1.4 or newer and Git.
 
 ```bash
+git clone https://github.com/thurayaalbarasi/thuraya-portfolio-v2.git
+cd thuraya-portfolio-v2
 bun install
-```
-
-Then, run the development server:
-
-```bash
 bun run dev
 ```
 
-Open [http://localhost:4321](http://localhost:4321) in your browser to see the web application.
+Open http://localhost:4321.
 
-## Environment Configuration
+Before you open a pull request, run the same checks CI runs:
 
-Each app owns its environment schema in `.env.schema`. Varlock generates `src/env.ts` during installation; run `bun run env:generate` after changing a schema. Commit schemas, and keep secrets in ignored env files or your deployment platform.
-
-Import the generated `ENV` accessor in application code. Shared database and auth packages receive configuration or initialized clients from the application. See [Varlock's monorepo guide](https://varlock.dev/guides/monorepos/).
-
-Bun's automatic env loading is disabled in `bunfig.toml`; the framework integration or server bootstrap loads Varlock. Node deployments must include Varlock and its dependencies alongside the app schema.
-
-Run standalone Node/Bun tools that use Varlock from the owning app directory so they load that app's schema and env files. `env:generate` only generates TypeScript files; it does not initialize environment values in a subsequent command.
-
-## Deployment
-
-### Vercel Services
-
-- Target: web
-- Config: `vercel.json`
-- Link the project first: bun run deploy:setup
-- Local Vercel dev: bun run dev:vercel
-- Sync preview env: bun run env:preview
-- Sync production env: bun run env:production
-- Dry-run check (no upload): bun run deploy:check
-- Preview deploy: bun run deploy
-- Production deploy: bun run deploy:prod
-  Vercel Services share project environment variables, but deploys do not upload local `.env` files automatically. Link the project with `vercel link`, then run the env sync command before your first deploy (otherwise the deployment starts with no env vars), or pass one-off envs with `vercel deploy -e KEY=value`.
-  Pass Vercel CLI flags to the env sync command directly, for example: `bun run env:production --scope your-team`.
-
-For more details, see the guide on [Deploying to Vercel](https://www.better-t-stack.dev/docs/guides/vercel).
-
-## Git Hooks and Formatting
-
-- Optional native Vite+ hooks: `bun run hooks:setup`
-- Docs: [Vite+ commit hooks](https://viteplus.dev/guide/commit-hooks)
-- Run checks: `bun run check`
-
-## Project Structure
-
-```
-thuraya-portfolio-v2/
-├── apps/
-│   ├── web/         # Frontend application (Astro)
+```bash
+bun run check-types   # Astro and TypeScript, 0 errors expected
+bun run lint          # Vite+ lint, 0 errors expected
+bun run build         # builds every page into apps/web/dist
 ```
 
-## Available Scripts
+## What does it need?
 
-- `bun run dev`: Start all applications in development mode
-- `bun run build`: Build all applications
-- `bun run dev:web`: Start only the web application
-- `bun run check-types`: Check TypeScript types across all apps
-- `bun run check`: Run Vite+ format/lint checks and workspace TypeScript checks
-- `bun run lint`: Run Vite+ lint checks
-- `bun run format`: Run Vite+ formatting
-- `bun run staged`: Run Vite+ checks against staged files
-- `bun run hooks:setup`: Install Vite+ native Git hooks with `vp config`
-- `bun run deploy:setup`: Link this repo to a Vercel project (first-time setup)
-- `bun run dev:vercel`: Run the Vercel Services dev environment locally
-- `bun run env:preview`: Sync local env files to the Vercel preview environment
-- `bun run env:production`: Sync local env files to the Vercel production environment
-- `bun run deploy`: Create a Vercel preview deployment
-- `bun run deploy:prod`: Deploy to Vercel production
-- `bun run deploy:check`: Dry-run a deploy to preview framework detection and included files without uploading
+No secrets. The only environment variable is `NODE_ENV`, declared in `apps/web/.env.schema`
+and set for you by Astro. There is no `.env` file to create.
+
+Your own details (name, links, domain) live in `apps/web/src/data/site.js`.
+Case studies are in `apps/web/src/content/work/`, posts in `apps/web/src/content/blog/`.
+
+## How does it deploy?
+
+1. Work on a branch and open a pull request into `main`.
+2. CI (`.github/workflows/ci.yml`) runs typecheck, lint and build. A red check blocks the merge.
+3. Vercel builds a preview URL for the pull request. Open it on a phone.
+4. Merge into `main`. Vercel redeploys the live site by itself.
+5. Open the live URL and smoke test every page.
+
+## Project layout
+
+```
+apps/web/                 the Astro site
+  src/pages/              one file per page
+  src/components/         layout, home, about, blog, contact, shared and ui parts
+  src/content/            work case studies and blog posts (Markdown and MDX)
+  src/data/site.js        name, links, domain
+packages/config/          shared TypeScript config
+.github/workflows/ci.yml  checks on every pull request
+HANDOFF.md                accounts, logins and who to call
+```
