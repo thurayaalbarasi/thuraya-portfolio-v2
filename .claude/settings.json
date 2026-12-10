@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "(bun run check-types && bun run lint) 1>&2 || exit 2"
+          }
+        ]
+      }
+    ]
+  }
+}
