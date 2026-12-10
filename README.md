@@ -3,7 +3,7 @@
 My personal site as a freelance frontend developer: home, about, work (case studies), blog and contact.
 Built with Astro, Tailwind and a few React components.
 
-Live: not deployed yet (set this to the Vercel URL after the first deploy).
+Live: https://portfolio-rho-rose-55.vercel.app
 
 ## How do I run it?
 

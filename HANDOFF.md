@@ -1,6 +1,6 @@
 # Hand-off: Thuraya portfolio
 
-Live: not deployed yet (fill in the Vercel URL after the first deploy)
+Live: https://portfolio-rho-rose-55.vercel.app
 
 ## Accounts, all in the owner's name (Thuraya)
 

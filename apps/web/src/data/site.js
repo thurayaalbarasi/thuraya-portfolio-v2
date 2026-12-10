@@ -12,7 +12,7 @@ export const site = {
   workMode: "Freelance only · Remote, worldwide",
 
   // Your live domain, without a trailing slash. Also set `site` in astro.config.mjs.
-  url: "https://example.com", // PLACEHOLDER
+  url: "https://portfolio-rho-rose-55.vercel.app",
 
   // Home page hero: two sides of what you do (split-identity hero)
   hero: {
@@ -35,7 +35,7 @@ export const site = {
 
   email: "thurayaalbarasi@gmail.com",
   socials: [
-    { label: "GitHub", href: "https://github.com/your-username", icon: "github" }, // PLACEHOLDER
+    { label: "GitHub", href: "https://github.com/thurayaalbarasi", icon: "github" },
     { label: "LinkedIn", href: "https://linkedin.com/in/your-username", icon: "linkedin" }, // PLACEHOLDER
   ],
   resumeUrl: "#", // PLACEHOLDER: e.g. "/resume.pdf" in /public. Hidden while "#"
