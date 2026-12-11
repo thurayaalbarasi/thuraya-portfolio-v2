@@ -30,13 +30,13 @@ const leftMatch = left.title.match(/^(<)(.*?)(\/?>)$/);
     <div
       class="grid items-center gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)_minmax(0,1fr)]"
     >
-      <div class="order-1 mx-auto w-full max-w-[18rem] sm:col-span-2 sm:max-w-[22rem] lg:order-2 lg:col-span-1 lg:max-w-none">
+      <div class="order-1 mx-auto w-full max-w-72 sm:col-span-2 sm:max-w-88 lg:order-2 lg:col-span-1 lg:max-w-none">
         <HeroIllustration portrait={portrait} alt={portraitAlt} />
       </div>
 
       <div class="reveal order-2 text-center lg:order-1 lg:text-right">
         <p
-          class="font-mono text-[clamp(2.25rem,7vw,3rem)] leading-[0.95] font-bold tracking-[-0.06em] text-ink lg:text-[clamp(2.25rem,4.2vw,4rem)]"
+          class="font-mono text-hero-code font-bold text-ink lg:text-hero-code-lg"
         >
           {
             leftMatch ? (
@@ -59,9 +59,9 @@ const leftMatch = left.title.match(/^(<)(.*?)(\/?>)$/);
 
       <div class="reveal order-3 text-center lg:text-left" style="--reveal-delay: 100ms">
         <p
-          class="text-[clamp(2.5rem,8vw,3.25rem)] leading-[0.95] font-extrabold tracking-display text-ink lowercase lg:text-[clamp(2.5rem,4.5vw,4.5rem)]"
+          class="text-hero-word font-extrabold tracking-display text-ink lowercase lg:text-hero-word-lg"
         >
-          {right.title}<span class="text-plum" aria-hidden="true">.</span>
+          {right.title}
         </p>
         <p class="mx-auto mt-4 max-w-xs text-lead font-light text-body lg:mr-auto lg:ml-0">{right.text}</p>
       </div>

@@ -10,7 +10,7 @@ import { process } from "@/data/services.js";
 // Static icon + tint per step title (never build Tailwind classes dynamically).
 const steps = new Map([
   ["Discuss", { icon: "chat", tint: "bg-forest-50 text-brand" }],
-  ["Plan", { icon: "plan", tint: "bg-sand-soft text-[#8a5a12]" }],
+  ["Plan", { icon: "plan", tint: "bg-sand-soft text-plum-700" }],
   ["Build", { icon: "code", tint: "bg-mint-soft text-forest-700" }],
   ["Launch", { icon: "rocket", tint: "bg-plum-50 text-plum" }],
 ]);
@@ -40,7 +40,7 @@ const fallback = { icon: "check", tint: "bg-forest-50 text-brand" };
                 <Icon name={meta.icon} size={26} />
               </span>
               <h3 class="text-xl font-bold text-ink lowercase">{step.title}</h3>
-              <p class="col-span-full mt-2 text-[0.9375rem] leading-relaxed font-light text-body">{step.text}</p>
+              <p class="col-span-full mt-2 text-15 leading-relaxed font-light text-body">{step.text}</p>
             </li>
           );
         })

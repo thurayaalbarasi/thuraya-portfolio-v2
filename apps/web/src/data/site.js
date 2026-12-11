@@ -4,7 +4,7 @@
 // ============================================================
 
 export const site = {
-  name: "Thuraya", // PLACEHOLDER: add your full name if you like
+  name: "Thuraya Albarasi",
   role: "Frontend Developer",
   location: "Benghazi, Libya",
   availability: "Available for freelance projects",

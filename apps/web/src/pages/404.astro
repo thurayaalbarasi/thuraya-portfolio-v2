@@ -1,17 +1,20 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/layout/Header.astro";
+import Footer from "@/components/layout/Footer.astro";
 import PageTitle from "@/components/shared/PageTitle.astro";
 import Button from "@/components/shared/Button.astro";
 ---
 
 <BaseLayout title="page not found" description="This page doesn't exist." noindex>
+  <Header slot="header" />
   <section class="pb-16 sm:pb-24">
     <div class="flex justify-center pt-16 sm:pt-24" aria-hidden="true">
       <svg class="h-40 w-40 sm:h-48 sm:w-48" viewBox="0 0 200 200">
         <path class="fill-mint-soft" d="M44 30c30-28 92-26 120 6s26 92-8 118-96 26-124-8S14 58 44 30z"></path>
         <path class="fill-plum-300 opacity-40" d="M120 40c22-6 48 10 50 34s-16 40-38 38-34-18-34-38 0-28 22-34z"></path>
-        <text x="100" y="118" text-anchor="middle" class="fill-brand font-mono text-[52px] font-bold">404</text>
-        <text x="40" y="70" class="fill-forest-300 font-mono text-[22px]">&lt;/&gt;</text>
+        <text x="100" y="118" text-anchor="middle" font-size="52" class="fill-brand font-mono font-bold">404</text>
+        <text x="40" y="70" font-size="22" class="fill-forest-300 font-mono">&lt;/&gt;</text>
         <circle cx="150" cy="150" r="8" class="fill-sand"></circle>
       </svg>
     </div>
@@ -26,4 +29,5 @@ import Button from "@/components/shared/Button.astro";
       <Button href="/contact" variant="ghost" icon="arrowRight">Contact me</Button>
     </PageTitle>
   </section>
+  <Footer slot="footer" />
 </BaseLayout>

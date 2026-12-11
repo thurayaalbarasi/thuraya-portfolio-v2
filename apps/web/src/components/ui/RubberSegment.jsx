@@ -25,7 +25,7 @@ const SIZES = {
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const rubber = (over, dim) => (over * dim * RUBBER) / (dim + RUBBER * Math.abs(over));
 const project = (v, glide) => {
-  const d = 1 - 0.1 * Math.pow(0.05, glide / 100);
+  const d = 1 - 0.1 * 0.05 ** (glide / 100);
   return ((v / 1000) * d) / (1 - d);
 };
 const velocityOf = (hist, now) => {
@@ -55,8 +55,8 @@ export default function RubberSegment({
   defaultValue,
   onChange,
   trackColor = '#ffffff',
-  thumbColor = '#0f4a36',
-  textColor = '#6b6b6b',
+  thumbColor = '#9b2c2c',
+  textColor = '#57534e',
   activeTextColor = '#ffffff',
   size = 'md',
   radius = 999,

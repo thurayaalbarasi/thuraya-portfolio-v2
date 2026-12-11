@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/layout/Header.astro";
+import Footer from "@/components/layout/Footer.astro";
 import PageTitle from "@/components/shared/PageTitle.astro";
 import Container from "@/components/shared/Container.astro";
 import CallToAction from "@/components/shared/CallToAction.astro";
@@ -10,6 +12,7 @@ import WorkSection from "@/components/work/WorkSection.jsx";
   title="Work"
   description="Websites, desktop apps and marketing campaigns Thuraya has built for clients."
 >
+  <Header slot="header" />
   <PageTitle title="work" intro="Websites, desktop apps and marketing campaigns I've built for clients." />
 
   <section aria-label="Projects" class="bg-band py-12 sm:py-16">
@@ -19,4 +22,5 @@ import WorkSection from "@/components/work/WorkSection.jsx";
   </section>
 
   <CallToAction />
+  <Footer slot="footer" />
 </BaseLayout>

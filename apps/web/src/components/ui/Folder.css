@@ -13,9 +13,9 @@
 }
 
 .folder-root[data-theme='light'] {
-  --folder-ground: rgba(11, 23, 18, 0.16);
-  --folder-ground-soft: rgba(11, 23, 18, 0.1);
-  --folder-focus: #7d1f3a;
+  --folder-ground: rgba(75, 17, 17, 0.16);
+  --folder-ground-soft: rgba(75, 17, 17, 0.1);
+  --folder-focus: #b45309;
 }
 
 .folder-stage {

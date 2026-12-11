@@ -31,7 +31,8 @@
     "deploy:prod": "bunx vercel deploy --prod",
     "deploy:check": "bunx vercel deploy --dry",
     "env:generate": "varlock codegen --path ./apps/web/",
-    "postinstall": "varlock codegen --path ./apps/web/"
+    "postinstall": "varlock codegen --path ./apps/web/",
+    "check:tokens": "node scripts/check-tokens.mjs"
   },
   "dependencies": {
     "zod": "catalog:"
