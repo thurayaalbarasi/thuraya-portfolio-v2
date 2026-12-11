@@ -8,6 +8,7 @@
  *  - id:    id for the heading (default "cta-title"; change it if two CTAs share a page)
  *  - class: extra classes on the <section>
  */
+import HireButton from "@/components/shared/HireButton.astro";
 import Container from "./Container.astro";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
@@ -15,7 +16,7 @@ import { site } from "@/data/site.js";
 
 const {
   title = "have a project in mind?",
-  text = `I take on freelance projects worldwide: websites, web apps, desktop tools and digital marketing, all done remotely from Benghazi.`,
+  text = "I take on freelance projects worldwide: websites, web apps, desktop tools and digital marketing, all done remotely from Benghazi.",
   as: Heading = "h2",
   id = "cta-title",
   class: className = "",
@@ -46,11 +47,11 @@ const {
         </Heading>
         <p class="mx-auto mt-4 max-w-xl text-lead font-light text-white/80">{text}</p>
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <a href="/contact" class="hire-btn"><b>Hire me!</b></a>
+          <HireButton />
           <Button href="/work" variant="ghostDark">See my work</Button>
           <a
             href={`mailto:${site.email}`}
-            class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[0.9375rem] font-medium break-all text-white/85 underline-offset-4 hover:text-white hover:underline"
+            class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-15 font-medium break-all text-white/85 underline-offset-4 hover:text-white hover:underline"
           >
             <Icon name="mail" size={18} />
             {site.email}

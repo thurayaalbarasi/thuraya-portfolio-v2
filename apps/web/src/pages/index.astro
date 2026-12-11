@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/layout/Header.astro";
+import Footer from "@/components/layout/Footer.astro";
 import Container from "@/components/shared/Container.astro";
 import Button from "@/components/shared/Button.astro";
 import CallToAction from "@/components/shared/CallToAction.astro";
@@ -10,6 +12,7 @@ import LatestPosts from "@/components/home/LatestPosts.astro";
 ---
 
 <BaseLayout>
+  <Header slot="header" />
   <Hero />
   <Services />
 
@@ -27,4 +30,5 @@ import LatestPosts from "@/components/home/LatestPosts.astro";
 
   <LatestPosts />
   <CallToAction />
+  <Footer slot="footer" />
 </BaseLayout>

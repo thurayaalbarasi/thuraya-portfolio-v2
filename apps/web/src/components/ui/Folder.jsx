@@ -45,6 +45,15 @@ const parseColor = (() => {
     const key = String(value);
     if (cache.has(key)) return cache.get(key);
     let rgb = [61, 139, 255];
+    // Hex colours are parsed directly so server rendering (no canvas) gets the
+    // real colour instead of the default blue.
+    const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(key.trim());
+    if (hex) {
+      const h = hex[1].length === 3 ? hex[1].replace(/./g, c => c + c) : hex[1];
+      rgb = [0, 2, 4].map(i => Number.parseInt(h.slice(i, i + 2), 16));
+      cache.set(key, rgb);
+      return rgb;
+    }
     if (typeof document !== 'undefined') {
       context ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
       if (context) {
@@ -561,11 +570,11 @@ const drawText = (ctx, element, x, y, width, style) => {
     .join('')
     .trim();
   if (!text) return;
-  const size = parseFloat(style.fontSize) || 12;
-  const lineHeight = parseFloat(style.lineHeight) || size * 1.2;
-  const left = x + (parseFloat(style.paddingLeft) || 0);
-  const top = y + (parseFloat(style.paddingTop) || 0);
-  const room = width - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+  const size = Number.parseFloat(style.fontSize) || 12;
+  const lineHeight = Number.parseFloat(style.lineHeight) || size * 1.2;
+  const left = x + (Number.parseFloat(style.paddingLeft) || 0);
+  const top = y + (Number.parseFloat(style.paddingTop) || 0);
+  const room = width - (Number.parseFloat(style.paddingLeft) || 0) - (Number.parseFloat(style.paddingRight) || 0);
   ctx.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
   ctx.fillStyle = style.color;
   ctx.textBaseline = 'middle';
@@ -609,8 +618,8 @@ const rasterize = (node, dpr, skipImages) => {
     if (style.display === 'none' || style.visibility === 'hidden') return;
     const w = element.offsetWidth;
     const h = element.offsetHeight;
-    const radius = parseFloat(style.borderTopLeftRadius) || 0;
-    const opacity = element !== node && Number.isFinite(parseFloat(style.opacity)) ? parseFloat(style.opacity) : 1;
+    const radius = Number.parseFloat(style.borderTopLeftRadius) || 0;
+    const opacity = element !== node && Number.isFinite(Number.parseFloat(style.opacity)) ? Number.parseFloat(style.opacity) : 1;
     ctx.save();
     ctx.globalAlpha *= opacity;
     if (!isClear(style.backgroundColor)) {
@@ -812,7 +821,8 @@ const Folder = ({
 
   const entries = useMemo(() => {
     const custom = Children.toArray(children).filter(isValidElement);
-    const source = custom.length ? custom : items?.length ? items : DEFAULT_ITEMS;
+    // An items array (even an empty one) is used as given: an empty folder stays empty.
+    const source = custom.length ? custom : Array.isArray(items) ? items : DEFAULT_ITEMS;
     return source.slice(0, MAX_ITEMS);
   }, [children, items]);
   const count = entries.length;

@@ -1,9 +1,9 @@
 ---
 /**
- * Lowercase page title with a plum full stop, used at the top of inner pages:
- * "about.", "work.", "blog.", "contact."
+ * Lowercase page title, used at the top of inner pages:
+ * "about", "work", "blog", "contact"
  * Props:
- *  - title: text WITHOUT the trailing full stop (e.g. "about")
+ *  - title: the page name (e.g. "about")
  *  - intro: optional intro paragraph under the title
  *  - as:    heading element, default "h1"
  *  - align: "center" (default) | "left"
@@ -19,7 +19,7 @@ const centered = align === "center";
 <header class:list={["pt-16 pb-10 sm:pt-24 sm:pb-14", className]}>
   <Container class:list={[centered && "text-center"]}>
     <Tag class="reveal font-display text-title font-extrabold text-ink lowercase">
-      {title}<span class="text-plum">.</span>
+      {title}
     </Tag>
     {
       intro && (

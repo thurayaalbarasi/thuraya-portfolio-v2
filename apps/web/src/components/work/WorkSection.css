@@ -1,16 +1,22 @@
 .work-section {
-  --ws-ink: #2b2b2b;
-  --ws-body: #6b6b6b;
-  --ws-muted: #707070;
-  --ws-primary: #0f4a36;
-  --ws-plum: #7d1f3a;
+  --ws-ink: var(--color-ink);
+  --ws-body: var(--color-body);
+  --ws-muted: var(--color-muted-ink);
+  --ws-primary: var(--color-brand);
+  --ws-plum: var(--color-plum-700);
 }
 
 .work-filter {
   display: flex;
-  justify-content: center;
+  justify-content: safe center;
   overflow-x: auto;
   padding: 4px;
+}
+
+/* Never squash the labels into each other: scroll sideways instead. */
+.work-filter .rubber-segment {
+  flex-shrink: 0;
+  max-width: none;
 }
 
 .work-folders {
@@ -106,7 +112,7 @@
   color: var(--ws-muted);
   font-size: calc(6.5px * var(--folder-scale));
   font-weight: 500;
-  border-top: 1px solid #e7e7e3;
+  border-top: 1px solid var(--color-line);
   padding-top: calc(4px * var(--folder-scale));
 }
 

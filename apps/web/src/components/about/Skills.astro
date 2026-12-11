@@ -21,16 +21,16 @@ import { skillGroups, tools } from "@/data/skills.js";
             </div>
             <ul class="mt-5 grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-4">
               {group.skills.map((skill) => (
-                <li class="flex items-center gap-[0.9rem] rounded-card border border-line bg-surface px-4 py-[0.9rem] transition-colors duration-200 hover:border-forest-300">
+                <li class="flex items-center gap-3.5 rounded-card border border-line bg-surface px-4 py-3.5 transition-colors duration-200 hover:border-forest-300">
                   <span
-                    class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-card bg-forest-50 font-mono text-[0.9375rem] font-bold text-brand"
+                    class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-card bg-forest-50 font-mono text-15 font-bold text-brand"
                     aria-hidden="true"
                   >
                     {skill.abbr}
                   </span>
                   <span>
-                    <span class="block text-[0.9375rem] leading-snug font-semibold text-ink">{skill.name}</span>
-                    <span class="block text-[0.8125rem] leading-snug text-muted-ink">{skill.note}</span>
+                    <span class="block text-15 leading-snug font-semibold text-ink">{skill.name}</span>
+                    <span class="block text-13 leading-snug text-muted-ink">{skill.note}</span>
                   </span>
                 </li>
               ))}

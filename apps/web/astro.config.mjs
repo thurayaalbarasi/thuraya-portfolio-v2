@@ -11,6 +11,8 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   site: "https://portfolio-rho-rose-55.vercel.app",
   output: "static",
+  // Hide the Astro dev toolbar at the bottom of the page during npm run dev
+  devToolbar: { enabled: false },
   adapter: vercel(),
   integrations: [
     react(),

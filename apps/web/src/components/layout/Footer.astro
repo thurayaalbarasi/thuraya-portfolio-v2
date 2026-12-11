@@ -1,51 +1,18 @@
 ---
 /**
- * Site footer on the light grey band: copyright left, lowercase nav right,
- * and a round "back to top" bump overlapping the top edge (links to #top).
+ * Site footer on the grey band: back-to-top bump, copyright and footer links.
+ * Each part is its own component in ./footer/.
  */
-import Container from "../shared/Container.astro";
-import Icon from "../shared/Icon.astro";
-import { site, navLinks } from "@/data/site.js";
+import Container from "@/components/shared/Container.astro";
+import BackToTop from "./footer/BackToTop.astro";
+import Copyright from "./footer/Copyright.astro";
+import FooterNav from "./footer/FooterNav.astro";
 ---
 
 <footer class="relative mt-auto border-t border-line bg-band">
-  <a
-    href="#top"
-    class="group absolute top-0 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-band text-ink shadow-card transition-colors hover:bg-white hover:text-plum"
-    aria-label="Back to top"
-  >
-    <Icon
-      name="chevronUp"
-      size={22}
-      class="transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-    />
-  </a>
-
+  <BackToTop />
   <Container size="wide" class="flex flex-col items-center gap-6 pt-14 pb-10 text-center md:flex-row md:justify-between md:pt-12 md:text-left">
-    <div class="text-sm text-muted-ink">
-      <p>
-        &copy; {site.copyrightYear} {site.name}. Freelance {site.role.toLowerCase()} from {site.location}.
-      </p>
-    </div>
-
-    <nav aria-label="Footer">
-      <ul class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium lowercase">
-        {
-          navLinks.map((link) => (
-            <li>
-              <a href={link.href} class="inline-flex min-h-6 items-center text-ink/80 transition-colors hover:text-plum">
-                {link.label}
-              </a>
-            </li>
-          ))
-        }
-        <li>
-          <a href="/rss.xml" class="inline-flex min-h-6 items-center gap-1 text-ink/80 transition-colors hover:text-plum">
-            <Icon name="rss" size={14} />
-            rss
-          </a>
-        </li>
-      </ul>
-    </nav>
+    <Copyright />
+    <FooterNav />
   </Container>
 </footer>

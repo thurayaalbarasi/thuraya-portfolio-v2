@@ -1,11 +1,11 @@
 /* Portfolio palette: white track + line ring, forest thumb, plum focus ring, pill radius */
 .rubber-segment {
   --rs-track: #ffffff;
-  --rs-thumb: #0f4a36;
-  --rs-ink: #6b6b6b;
+  --rs-thumb: #9b2c2c;
+  --rs-ink: #57534e;
   --rs-ink-active: #ffffff;
-  --rs-ring: #e7e7e3;
-  --rs-focus: #7d1f3a;
+  --rs-ring: #f5e8d2;
+  --rs-focus: #b45309;
   --rs-radius: 999px;
   --rs-inset: 4px;
   --rs-thumb-radius: 995px;
@@ -28,8 +28,8 @@
   background: var(--rs-track);
   box-shadow:
     inset 0 0 0 1px var(--rs-ring),
-    0 1px 2px rgb(11 23 18 / 0.04),
-    0 2px 8px rgb(11 23 18 / 0.04);
+    0 1px 2px rgb(75 17 17 / 0.04),
+    0 2px 8px rgb(75 17 17 / 0.04);
   font-family: inherit;
   touch-action: pan-y;
   user-select: none;
@@ -99,7 +99,7 @@
 @media (hover: hover) and (pointer: fine) {
   .rubber-segment__item[aria-checked='false']:hover {
     opacity: var(--rs-hover);
-    color: #2b2b2b;
+    color: #1a1a1a;
   }
 }
 
